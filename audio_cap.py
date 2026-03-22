@@ -66,6 +66,7 @@ def speech_recognization(recordings, output):
         result = rec.Result()
         text.append(json.loads(result)["text"])
     txt = ' '.join(text)
+    output.delete(0,tk.END)
     output.insert(0,f"{txt}")
 
 
