@@ -4,6 +4,7 @@ import json
 from threading import Thread
 from vosk import Model, KaldiRecognizer
 import wave
+import tkinter as tk
 
 #defining the specification to use to store the audio and take the audio input
 CHANNELS = 1
@@ -41,10 +42,7 @@ def record_mic(chunk= 1024):
     
     #creating list to store the input from the mic
     frames = []
-    
-    # using while loop to take input till the user is speaking (it is done by using queue, basically the queue store input and pass 
-    # to the lis and when the queue hold something the mic will record and if the queue become empty the loop will end)
-    
+  
     while RECORDING_STATUS == 'RECORDING':
         data = stream.read(chunk)
         frames.append(data)
@@ -57,22 +55,10 @@ def record_mic(chunk= 1024):
     stream.stop_stream()
     stream.close()
     mic.terminate()
-    # save_audio_file(mic, recordings)
-    # speech_recognization(recordings)
 
-
-# def save_audio_file(mic, recordings):
-#     with wave.open('xyz.wav', 'wb') as wf:
-#         wf.setnchannels(CHANNELS)
-#         wf.setsampwidth(mic.get_sample_size(AUDIO_FORMAT))
-#         wf.setframerate(FRAME_RATE)
-#         while not recordings.empty():
-#             queue_recs = recordings.get()
-#             wf.writeframes(b''.join(queue_recs))
-
-def speech_recognization(recordings):
+def speech_recognization(recordings, output):
     text = []
-    # global txt
+    global txt
     while RECORDING_STATUS == 'RECORDING':
         print("converting into speech")
         queue_recs = recordings.get()
@@ -80,7 +66,7 @@ def speech_recognization(recordings):
         result = rec.Result()
         text.append(json.loads(result)["text"])
     txt = ' '.join(text)
-    print(txt)
+    output.insert(0,f"{txt}")
 
 
 # def start():
