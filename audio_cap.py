@@ -18,7 +18,7 @@ txt = ''
 
 
 
-speech_recog_model = Model(model_path="/Users/aryan/Downloads/Windows_automation_asisst/Speech_recog_model/vosk-model-en-us-0.22-lgraph")
+speech_recog_model = Model(model_path="D:/practice/projects/python project/Windows_automation_asisst/Speech_recog_model/vosk-model-en-us-0.22-lgraph")
 rec = KaldiRecognizer(speech_recog_model, FRAME_RATE)
 rec.SetWords(True)
 
@@ -81,6 +81,7 @@ def speech_recognization(recordings):
         text.append(json.loads(result)["text"])
     txt = ' '.join(text)
     print(txt)
+    
 
 
 # def start():
