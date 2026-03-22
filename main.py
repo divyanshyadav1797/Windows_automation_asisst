@@ -34,9 +34,6 @@ title.pack(expand= False)
 output = tk.Entry(win_auto)
 output.pack()
 
-
-
-
 #defining function to use in the program window
 #defining listening function for recognizing the voice command form user 
 def listen():
@@ -46,9 +43,9 @@ def listen():
     audio_cap.RECORDING_STATUS = 'RECORDING'
     record = Thread(target=audio_cap.record_mic)
     record.start()
-    transcribe = Thread(target=audio_cap.speech_recognization, args=(audio_cap.recordings,)) 
+    transcribe = Thread(target=audio_cap.speech_recognization, args=(audio_cap.recordings, output)) 
     transcribe.start()
-    output.insert(tk.END,f"{text}")
+    
 
 def deaf():
     audio_cap.RECORDING_STATUS = 'STOP'
