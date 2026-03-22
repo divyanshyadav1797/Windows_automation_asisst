@@ -14,10 +14,11 @@ SAMPLE_SIZE  = 2
 DEVICE = 8
 
 RECORDING_STATUS = 'STOP'
+txt = ''
 
 
 
-speech_recog_model = Model(model_path="/Users/aryan/Downloads/windows automation and assistant/Speech_recog_model/vosk-model-en-us-0.22-lgraph")
+speech_recog_model = Model(model_path="/Users/aryan/Downloads/Windows_automation_asisst/Speech_recog_model/vosk-model-en-us-0.22-lgraph")
 rec = KaldiRecognizer(speech_recog_model, FRAME_RATE)
 rec.SetWords(True)
 
@@ -71,26 +72,29 @@ def record_mic(chunk= 1024):
 
 def speech_recognization(recordings):
     text = []
-    while not recordings.empty():
+    # global txt
+    while RECORDING_STATUS == 'RECORDING':
+        print("converting into speech")
         queue_recs = recordings.get()
         rec.AcceptWaveform(b''.join(queue_recs))
         result = rec.Result()
         text.append(json.loads(result)["text"])
-    print(' '.join(text))
+    txt = ' '.join(text)
+    print(txt)
 
 
-def start():
-    global RECORDING_STATUS
-    RECORDING_STATUS = 'RECORDING'
-    record = Thread(target=record_mic)
-    record.start()
-    while True:
-        try:
-            print("", end="")
-            pass
-        except KeyboardInterrupt as exception:
-            RECORDING_STATUS = 'STOP'
-            print("stoped")
-            break
+# def start():
+#     global RECORDING_STATUS
+#     RECORDING_STATUS = 'RECORDING'
+#     record = Thread(target=record_mic)
+#     record.start()
+#     while True:
+#         try:
+#             print("", end="")
+#             pass
+#         except KeyboardInterrupt as exception:
+#             RECORDING_STATUS = 'STOP'
+#             print("stoped")
+#             break
 
 # start()
