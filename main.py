@@ -51,7 +51,6 @@ def deaf():
     audio_cap.RECORDING_STATUS = 'STOP'
     output.delete(0,tk.END)
     audio_cap.messages.get()
-    print(audio_cap.txt)
     output.insert(0,"Stoped Listening.")
 
 listen_button = tk.Button(win_auto,

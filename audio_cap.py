@@ -65,7 +65,13 @@ def speech_recognization(recordings, output):
         rec.AcceptWaveform(b''.join(queue_recs))
         result = rec.Result()
         text.append(json.loads(result)["text"])
+    if RECORDING_STATUS == 'STOP' and not recordings.empty():
+        queue_recs = recordings.get()
+        rec.AcceptWaveform(b''.join(queue_recs))
+        result = rec.Result()
+        text.append(json.loads(result)["text"])
     txt = ' '.join(text)
+    print(txt)
     output.delete(0,tk.END)
     output.insert(0,f"{txt}")
 
