@@ -19,7 +19,7 @@ txt = ''
 
 
 
-speech_recog_model = Model(model_path="D:/practice/projects/python project/Windows_automation_asisst/Speech_recog_model/vosk-model-en-us-0.22-lgraph")
+speech_recog_model = Model(model_path="vosk-model-en-us-0.22-lgraph")
 rec = KaldiRecognizer(speech_recog_model, FRAME_RATE)
 rec.SetWords(True)
 
@@ -36,7 +36,7 @@ def record_mic(chunk= 1024):
             channels=CHANNELS,
             rate=FRAME_RATE,
             input=True,
-            # input_device_index= DEVICE,
+            #input_device_index= DEVICE,
             frames_per_buffer=chunk
     )
     

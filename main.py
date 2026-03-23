@@ -1,14 +1,38 @@
-# here the meain gui is kept fo rhte project (using tkinter)
+# here the main gui is kept fo rhte project (using tkinter)
 
 import tkinter as tk
 import math as m
-import audio_cap
 from threading import Thread
 import time
+import speech_recognition as sr
+import pyttsx3 as tts
+import requests
+import socket
 
-#initializing things
+#checking if the user is online or offline
+def is_Online(url = "https://www.google.com/", timeout=5):
+     try:
+          requests.get(url, timeout=timeout)
+          return True
+     except(requests.ConnectionError, requests.Timeout) as offline:
+          return  False
+     
+
+if is_Online():
+     print("user is online (So running online api of speech recog.)")
+     
+else:
+     print("user is offline (So running local machine model)")
+     import audio_cap
+
+
+
+
+#initializing things [includes - 1. speech to text, 2. text to speech ,3. tkinter window]
 win_auto = tk.Tk()
 win_auto.title("Windows Automator Assist")
+speech = sr.Recognizer()
+engine = tts.init()
 
 #difining things
 phi = 1.61803398875 #golden ratio
@@ -36,6 +60,8 @@ output.pack()
 
 #defining function to use in the program window
 #defining listening function for recognizing the voice command form user 
+
+#offline
 def listen():
     audio_cap.messages.put(True)
     output.delete(0,tk.END)
@@ -45,7 +71,6 @@ def listen():
     record.start()
     transcribe = Thread(target=audio_cap.speech_recognization, args=(audio_cap.recordings, output)) 
     transcribe.start()
-    
 
 def deaf():
     audio_cap.RECORDING_STATUS = 'STOP'
@@ -53,22 +78,65 @@ def deaf():
     audio_cap.messages.get()
     output.insert(0,"Stoped Listening.")
 
+
+#online
+def google_listen():
+    with sr.Microphone() as source:
+          print("Listening...")
+          output.insert(0,"Listening...")
+          audio = speech.listen(source)
+    try:
+        command = speech.recognize_google(audio).lower()
+        print("You said:", command)
+        output.delete(0,tk.END)
+        output.insert(0,f"{command}")
+        offline_text_to_speech(command)
+        return command
+    except sr.exceptions.UnknownValueError as e:
+        print(f"your voice can't raise to google, try again!!")
+        google_listen()
+    except sr.exceptions.RequestError as e:
+        # Catch any other general requests errors
+        print(f"Can't connect to the server: {e}")      
+    
+
+#function for offline text to speech module
+def offline_text_to_speech(output):
+     
+     engine.setProperty('rate', 160)
+     engine.setProperty('volume', 1)
+
+     engine.say(output)
+     engine.runAndWait()
+
+#either functions to choose if the user is online or offline (it tells if the application run on local or online to make the app optimized)
+def either_speech():
+        if is_Online():
+            google_listen()
+        else:
+            listen()
+
+
 listen_button = tk.Button(win_auto,
                           text="Listen",
-                          command = listen,
+                          command = either_speech,
                           bg="light green",
                           fg="black",
                           font=("Arial", 14)                          
 )
 listen_button.pack(padx=10,pady=10)
 
-deaf_button = tk.Button(win_auto,
-                        text = "Stop Speaking",
-                        command = deaf,
-                        bg="pink",
-                        fg="black",
-                        font=("Arial", 14)                       
-                        )
-deaf_button.pack(padx=10,pady=10)
+if is_Online() == False:
+     deaf_button = tk.Button(win_auto,
+                            text = "Stop Speaking",
+                            command = deaf,
+                            bg="pink",
+                            fg="black",
+                            font=("Arial", 14)                       
+                            )
+     deaf_button.pack(padx=10,pady=10)
+
+    
+
 
 tk.mainloop()
