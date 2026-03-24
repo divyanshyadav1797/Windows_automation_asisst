@@ -23,7 +23,7 @@ import audio_cap
 
 #calling gemini model for reply of the command or question  asked in by the user
 def gemini_integration(cmd):
-     client = genai.Client(api_key='AIzaSyAVbh6HAzyJWyqEPg42OxZaB5rS2EjDFfE')
+     client = genai.Client(api_key='AIzaSyA1uRJP-X9LT6-GHt8xVDHyNwP1auHCusU')
      response = client.models.generate_content(
      model='gemini-2.5-flash',
      contents=types.Part.from_text(text=cmd + "In short"),
