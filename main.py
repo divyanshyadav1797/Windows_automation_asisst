@@ -56,8 +56,12 @@ title = tk.Label(win_auto,text="Windows Automator Assist",
 title.pack(expand= False)
 
 output = tk.Entry(win_auto)
-output.pack()
+output.place(x=420,y=60,width=300, height=50)
 
+error_entry_widget = tk.Entry(win_auto,bg= "gray",fg = "red")
+error_entry_widget.place(x=7, y=670,width=1150, height=40)
+
+error_entry_widget.insert(0,"error entry widget")
 #defining function to use in the program window
 #defining listening function for recognizing the voice command form user 
 
@@ -94,10 +98,14 @@ def google_listen():
         return command
     except sr.exceptions.UnknownValueError as e:
         print(f"your voice can't raise to google, try again!!")
+        error_entry_widget.delete(0,tk.END)
+        error_entry_widget.insert(0,f"your voice can't raise to google, try again!!")
         google_listen()
     except sr.exceptions.RequestError as e:
         # Catch any other general requests errors
-        print(f"Can't connect to the server: {e}")      
+        print(f"Can't connect to the server: {e}")
+        error_entry_widget.delete(0,tk.END)
+        error_entry_widget.insert(0,f"Can't connect to the server: {e}")      
     
 
 #function for offline text to speech module
@@ -122,9 +130,9 @@ listen_button = tk.Button(win_auto,
                           command = either_speech,
                           bg="light green",
                           fg="black",
-                          font=("Arial", 14)                          
+                          font=("Arial", 14),                          
 )
-listen_button.pack(padx=10,pady=10)
+listen_button.place(x=495,y=120,height=60,width=150)
 
 if is_Online() == False:
      deaf_button = tk.Button(win_auto,
@@ -132,9 +140,9 @@ if is_Online() == False:
                             command = deaf,
                             bg="pink",
                             fg="black",
-                            font=("Arial", 14)                       
+                            font=("Arial", 14),                     
                             )
-     deaf_button.pack(padx=10,pady=10)
+     deaf_button.place(x=495,y=190,height=60,width=150)
 
     
 
